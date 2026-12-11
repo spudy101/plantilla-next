@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
   // Imagen Docker mínima (ver Dockerfile)
   output: 'standalone',
   poweredByHeader: false,
+  images: {
+    // next/image solo optimiza imágenes de hosts declarados. Este es el CDN de la
+    // API pública de ejemplo del catálogo: reemplázalo por el de tu backend.
+    remotePatterns: [{ protocol: 'https', hostname: 'cdn.dummyjson.com', pathname: '/**' }]
+  },
   async headers() {
     return [{ source: '/(.*)', headers: securityHeaders }];
   }

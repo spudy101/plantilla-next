@@ -4,10 +4,15 @@ export const ROUTES = {
   home: '/',
   login: '/login',
   register: '/register',
-  dashboard: '/dashboard'
+  /** Catálogo público (ISR). */
+  catalog: '/catalogo',
+  productDetail: (id: string) => `/catalogo/${encodeURIComponent(id)}`,
+  dashboard: '/dashboard',
+  /** Pedidos del usuario (SSR, requiere sesión). */
+  orders: '/dashboard/pedidos'
 } as const;
 
-/** Requieren sesión (incluye subrutas: /dashboard/settings, etc.). */
+/** Requieren sesión (incluye subrutas: /dashboard/pedidos, etc.). */
 export const PROTECTED_PREFIXES: readonly string[] = [ROUTES.dashboard];
 
 /** Solo para visitantes: con sesión activa redirigen al dashboard. */

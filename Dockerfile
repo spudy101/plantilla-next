@@ -11,7 +11,13 @@ RUN if [ -f pnpm-lock.yaml ]; then pnpm install --frozen-lockfile; else pnpm ins
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-ENV NEXT_TELEMETRY_DISABLED=1
+# Las páginas ISR se prerenderizan durante el build: con "mock" la imagen nace con
+# datos de ejemplo hasta la primera revalidación. Para hornear datos reales:
+#   docker build --build-arg DATA_SOURCE=http --build-arg API_URL=https://api.ejemplo.com .
+ARG DATA_SOURCE=mock
+ARG API_URL
+ARG CATALOG_API_URL
+ENV NEXT_TELEMETRY_DISABLED=1 DATA_SOURCE=$DATA_SOURCE API_URL=$API_URL CATALOG_API_URL=$CATALOG_API_URL
 RUN pnpm build
 
 FROM node:22-alpine AS runner

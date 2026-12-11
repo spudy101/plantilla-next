@@ -1,11 +1,12 @@
-import { getEnv } from '@/lib/env';
+import { requireApiUrl } from '@/lib/env';
 import { ApiError, type FieldError } from './api-error';
+import { requestJson, type CachePolicy, type HttpMethod, type QueryParams } from './request';
 
-// Cliente HTTP del SERVIDOR hacia el api-gateway. Solo se usa en server components,
-// server actions y proxy.ts: el navegador nunca llama al backend directo (patrón BFF).
-// (getEnv() falla si alguien lo importa desde un componente cliente.)
-
-const REQUEST_TIMEOUT_MS = 10_000;
+// Cliente del SERVIDOR hacia la API privada (api-gateway), que responde siempre con
+// el envelope `ApiResponse`. Desenvuelve `data` y traduce los errores a ApiError.
+//
+// Solo se usa en server components, server actions y proxy.ts: el navegador nunca
+// llama al backend directo (patrón BFF). getEnv() falla si se importa desde el cliente.
 
 /** Forma estándar de respuesta del backend (ApiResponse). */
 type ApiEnvelope<T> = {
@@ -19,10 +20,15 @@ type ApiEnvelope<T> = {
 };
 
 type RequestOptions = {
-  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+  method?: HttpMethod;
   body?: unknown;
+  query?: QueryParams;
   /** Access token para endpoints protegidos */
   token?: string;
+  /** Reenvía las cookies del navegador a la API (sesión por cookie, estilo withCredentials) */
+  forwardCookies?: boolean;
+  /** Por defecto `no-store`: los datos de la API privada son por request */
+  cache?: CachePolicy;
 };
 
 const toFieldErrors = (errors: unknown): FieldError[] =>
@@ -32,29 +38,13 @@ const toFieldErrors = (errors: unknown): FieldError[] =>
         .map(({ field, message, hint }) => ({ field, message, hint: hint ?? null }))
     : [];
 
-export async function apiFetch<T>(path: string, { method = 'GET', body, token }: RequestOptions = {}): Promise<T> {
-  let response: Response;
-  try {
-    response = await fetch(`${getEnv().API_URL}${path}`, {
-      method,
-      headers: {
-        Accept: 'application/json',
-        ...(body !== undefined && { 'Content-Type': 'application/json' }),
-        ...(token && { Authorization: `Bearer ${token}` })
-      },
-      body: body === undefined ? undefined : JSON.stringify(body),
-      cache: 'no-store',
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
-    });
-  } catch {
-    throw new ApiError(503, 'No pudimos conectar con el servidor. Intenta nuevamente.', 'NETWORK_ERROR');
-  }
+export async function apiFetch<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  const { ok, status, payload: raw } = await requestJson(requireApiUrl(), path, options);
+  const payload = raw as ApiEnvelope<T> | null;
 
-  const payload = (await response.json().catch(() => null)) as ApiEnvelope<T> | null;
-
-  if (!response.ok || !payload?.success) {
+  if (!ok || !payload?.success) {
     throw new ApiError(
-      response.status,
+      status,
       payload?.message ?? 'Ocurrió un error inesperado',
       payload?.errorCode ?? null,
       toFieldErrors(payload?.errors)

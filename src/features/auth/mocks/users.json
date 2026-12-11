@@ -1,0 +1,20 @@
+[
+  {
+    "userId": "usr_demo",
+    "email": "demo@plantilla.cl",
+    "password": "Demo1234!",
+    "role": { "code": "CLIENT", "name": "Cliente" },
+    "status": "ACTIVE",
+    "lastLoginAt": "2026-12-09T18:20:00.000Z",
+    "createdAt": "2026-01-15T10:00:00.000Z"
+  },
+  {
+    "userId": "usr_admin",
+    "email": "admin@plantilla.cl",
+    "password": "Admin1234!",
+    "role": { "code": "ADMIN", "name": "Administrador" },
+    "status": "ACTIVE",
+    "lastLoginAt": "2026-12-01T16:00:00.000Z",
+    "createdAt": "2025-11-02T08:30:00.000Z"
+  }
+]

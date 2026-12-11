@@ -1,0 +1,22 @@
+[
+  {
+    "personId": "per_demo",
+    "userId": "usr_demo",
+    "firstName": "Camila",
+    "lastName": "Rojas",
+    "birthDate": "1994-03-22",
+    "nationalId": "15.432.876-K",
+    "phone": "+56 9 8765 4321",
+    "updatedAt": "2026-11-20T12:00:00.000Z"
+  },
+  {
+    "personId": "per_admin",
+    "userId": "usr_admin",
+    "firstName": "Marcelo",
+    "lastName": "Vera",
+    "birthDate": "1988-07-09",
+    "nationalId": "12.908.551-3",
+    "phone": "+56 9 1122 3344",
+    "updatedAt": "2026-10-05T09:15:00.000Z"
+  }
+]

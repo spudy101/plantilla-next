@@ -29,4 +29,6 @@ jobs:
       - name: Build (incluye chequeo de tipos)
         run: pnpm build
         env:
+          # Build con datos mock: no necesita backend ni red.
+          DATA_SOURCE: mock
           API_URL: http://localhost:4000

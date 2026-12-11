@@ -1,0 +1,103 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "title": "Teclado mecánico Aurora 75%",
+      "description": "Teclado compacto con switches lineales, cuerpo de aluminio y conexión inalámbrica de baja latencia.",
+      "category": "perifericos",
+      "brand": "Aurora",
+      "price": 129.9,
+      "discountPercentage": 15,
+      "rating": 4.7,
+      "stock": 42,
+      "thumbnail": null
+    },
+    {
+      "id": 2,
+      "title": "Mouse ergonómico Vertex Pro",
+      "description": "Sensor de 26.000 DPI, seis botones programables y descanso de pulgar para jornadas largas.",
+      "category": "perifericos",
+      "brand": "Vertex",
+      "price": 59.5,
+      "discountPercentage": 0,
+      "rating": 4.4,
+      "stock": 3,
+      "thumbnail": null
+    },
+    {
+      "id": 3,
+      "title": "Monitor Lumen 27\" 4K",
+      "description": "Panel IPS de 27 pulgadas, 144 Hz, cobertura 98% DCI-P3 y entrada USB-C con 90 W de carga.",
+      "category": "monitores",
+      "brand": "Lumen",
+      "price": 479,
+      "discountPercentage": 22.5,
+      "rating": 4.9,
+      "stock": 11,
+      "thumbnail": null
+    },
+    {
+      "id": 4,
+      "title": "Audífonos Silent Field ANC",
+      "description": "Cancelación activa adaptativa, 38 horas de batería y modo conversación con un toque.",
+      "category": "audio",
+      "brand": "Silent Field",
+      "price": 199,
+      "discountPercentage": 10,
+      "rating": 4.6,
+      "stock": 0,
+      "thumbnail": null
+    },
+    {
+      "id": 5,
+      "title": "Micrófono Studio One USB",
+      "description": "Cápsula condensadora cardioide, monitoreo sin latencia y brazo articulado incluido.",
+      "category": "audio",
+      "brand": "Studio One",
+      "price": 148.75,
+      "discountPercentage": 5,
+      "rating": 4.2,
+      "stock": 18,
+      "thumbnail": null
+    },
+    {
+      "id": 6,
+      "title": "Base elevadora Arc Desk",
+      "description": "Aluminio anodizado, cuatro alturas y canal para cables; soporta hasta 20 kg.",
+      "category": "escritorio",
+      "brand": "Arc",
+      "price": 74.9,
+      "discountPercentage": 0,
+      "rating": 4.1,
+      "stock": 64,
+      "thumbnail": null
+    },
+    {
+      "id": 7,
+      "title": "Webcam Clarity 4K",
+      "description": "Enfoque automático por detección de rostro, HDR y obturador de privacidad físico.",
+      "category": "perifericos",
+      "brand": "Clarity",
+      "price": 119,
+      "discountPercentage": 30,
+      "rating": 3.9,
+      "stock": 5,
+      "thumbnail": null
+    },
+    {
+      "id": 8,
+      "title": "Hub USB-C Nexus 9 en 1",
+      "description": "HDMI 4K60, dos USB 3.2, lector SD, Ethernet gigabit y passthrough de 100 W.",
+      "category": "escritorio",
+      "brand": "Nexus",
+      "price": 89.9,
+      "discountPercentage": 12.5,
+      "rating": 4.5,
+      "stock": 27,
+      "thumbnail": null
+    }
+  ],
+  "total": 8,
+  "skip": 0,
+  "limit": 8
+}

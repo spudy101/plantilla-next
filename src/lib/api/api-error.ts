@@ -1,4 +1,4 @@
-// Error tipado para cualquier respuesta no exitosa del backend.
+// Error tipado para cualquier respuesta no exitosa de una API.
 // Mismo contrato que ApiResponse/AppError de plantilla-microservicio.
 
 export type FieldError = { field: string; message: string; hint?: string | null };
@@ -8,9 +8,10 @@ export class ApiError extends Error {
     public readonly status: number,
     message: string,
     public readonly code: string | null = null,
-    public readonly fieldErrors: FieldError[] = []
+    public readonly fieldErrors: FieldError[] = [],
+    options?: { cause?: unknown }
   ) {
-    super(message);
+    super(message, options);
     this.name = 'ApiError';
   }
 

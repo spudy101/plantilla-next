@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
+import { ButtonLink } from '@/components/ui/button-link';
 import { Card, CardTitle } from '@/components/ui/card';
 import { ROUTES } from '@/config/routes';
 import { getAccessToken, getCurrentUser } from '@/features/auth/session';
@@ -44,6 +45,14 @@ export default async function DashboardPage() {
         </Card>
         <ProfileCard profile={profile} />
       </div>
+
+      <Card className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <CardTitle>Mis pedidos</CardTitle>
+          <p className="text-ink-soft mt-1 text-sm">Historial y estado de tus compras, desde la API privada.</p>
+        </div>
+        <ButtonLink href={ROUTES.orders}>Ver pedidos</ButtonLink>
+      </Card>
     </div>
   );
 }

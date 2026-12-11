@@ -1,0 +1,58 @@
+[
+  {
+    "order_id": "ord_1042",
+    "user_id": "usr_demo",
+    "reference": "PM-1042",
+    "status": "shipped",
+    "placed_at": "2026-11-28T14:05:00.000Z",
+    "currency": "CLP",
+    "shipping_cost": 4990,
+    "items": [
+      { "product_id": "1", "name": "Teclado mecánico Aurora 75%", "qty": 1, "unit_price": 109900 },
+      { "product_id": "2", "name": "Mouse ergonómico Vertex Pro", "qty": 2, "unit_price": 52900 }
+    ]
+  },
+  {
+    "order_id": "ord_1039",
+    "user_id": "usr_demo",
+    "reference": "PM-1039",
+    "status": "delivered",
+    "placed_at": "2026-11-12T09:41:00.000Z",
+    "currency": "CLP",
+    "shipping_cost": 0,
+    "items": [{ "product_id": "3", "name": "Monitor Lumen 27\" 4K", "qty": 1, "unit_price": 389000 }]
+  },
+  {
+    "order_id": "ord_1031",
+    "user_id": "usr_demo",
+    "reference": "PM-1031",
+    "status": "pending",
+    "placed_at": "2026-12-09T18:22:00.000Z",
+    "currency": "CLP",
+    "shipping_cost": 4990,
+    "items": [
+      { "product_id": "5", "name": "Micrófono Studio One USB", "qty": 1, "unit_price": 134900 },
+      { "product_id": "8", "name": "Hub USB-C Nexus 9 en 1", "qty": 1, "unit_price": 79900 }
+    ]
+  },
+  {
+    "order_id": "ord_1024",
+    "user_id": "usr_demo",
+    "reference": "PM-1024",
+    "status": "cancelled",
+    "placed_at": "2026-10-30T11:10:00.000Z",
+    "currency": "CLP",
+    "shipping_cost": 4990,
+    "items": [{ "product_id": "4", "name": "Audífonos Silent Field ANC", "qty": 1, "unit_price": 179000 }]
+  },
+  {
+    "order_id": "ord_0998",
+    "user_id": "usr_admin",
+    "reference": "PM-0998",
+    "status": "paid",
+    "placed_at": "2026-12-01T16:00:00.000Z",
+    "currency": "CLP",
+    "shipping_cost": 0,
+    "items": [{ "product_id": "6", "name": "Base elevadora Arc Desk", "qty": 3, "unit_price": 67900 }]
+  }
+]
